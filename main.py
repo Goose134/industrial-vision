@@ -138,7 +138,7 @@ def draw_box(frame, det, color, label=None):
         (det.x1, det.y1),
         (det.x2, det.y2),
         color,
-        2,
+        1,
     )
     if label is None:
         label = f"{det.class_name}: {det.confidence:.2f}"
@@ -363,7 +363,12 @@ def main():
                     bbox_intersects_polygon(det, polygon)
                     if roi_enabled else False
                 )
-                color = (0, 0, 255) if inside else (0, 255, 0)
+                if inside:
+                    color = (0, 0, 255)
+                elif det.class_name in VEHICLE_CLASSES:
+                    color = (255, 0, 128)
+                else:
+                    color = (0, 255, 0)
                 track_label = det.track_id if det.track_id is not None else "-"
 
                 # Сглаживаем только НАДПИСЬ car/truck/bus/motorcycle,

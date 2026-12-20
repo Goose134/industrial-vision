@@ -1,6 +1,6 @@
 camera:
   id: cam_01
-  source: data/Firehouse.mp4
+  source: D:\FinalAI\industrial-vision\data\TF1280.mp4
   reconnect_sec: 2
   latest_frame: true
   read_timeout_sec: 0.5
@@ -8,30 +8,30 @@ playback:
   realtime_video: true
   fallback_fps: 30
 models:
-  detector_path: models/unified/unified_clean640.onnx
+  detector_path: models/unified/unified_clean416.onnx
   detector_confidence: 0.05
-  image_size: 640
+  image_size: 416
   class_confidence:
     person: 0.35
-    car: 0.2
-    truck: 0.5
-    bus: 0.5
-    motorcycle: 0.5
-    helmet: 0.25
-    vest: 0.25
+    car: 0.25
+    truck: 0.25
+    bus: 0.25
+    motorcycle: 0.25
+    helmet: 0.2
+    vest: 0.2
     fire: 0.05
     smoke: 0.05
-    spill: 0.2
+    spill: 0.1
 zones:
   restricted_01:
-  - - 0.07568
-    - 0.74423
-  - - 0.94811
-    - 0.76538
-  - - 0.95
-    - 0.9
-  - - 0.1
-    - 0.9
+  - - 0.53247
+    - 0.43846
+  - - 0.95563
+    - 0.46731
+  - - 0.85931
+    - 0.98269
+  - - 0.32684
+    - 0.95385
 events:
   confirmation_n: 3
   confirmation_m: 5
@@ -44,17 +44,17 @@ event_engine:
   save_evidence: true
 ppe:
   min_person_height: 60
-  confirmation_sec: 3.0
+  confirmation_sec: 1.0
   show_unassigned: false
 fire_smoke:
-  confirmation_sec: 5.0
+  confirmation_sec: 1.0
 spills:
   confirmation_sec: 1.0
 modules:
   roi_enabled: false
   ppe_enabled: false
-  fire_smoke_enabled: true
-  spills_enabled: false
+  fire_smoke_enabled: false
+  spills_enabled: true
   roi_visible: false
 tracking:
   vehicle_nms_enabled: true
@@ -68,7 +68,7 @@ tracking:
     spill: 0.5
     helmet: 0.65
     vest: 0.65
-    person: 0.55
+    person: 0.4
   stabilize_vehicle_classes: true
   vehicle_class_window: 5
   vehicle_class_switch_votes: 3

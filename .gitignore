@@ -26,3 +26,14 @@ logs/
 datasets/
 runs/
 output/
+
+# Local GUI backups and directory listings
+/configs/configuration.backup-*.yaml
+/configs/configuration.yaml.tmp
+/structure.txt
+/structureAll.txt
+
+# Only the three fixed-size ONNX exports used by Industrial Vision
+!/models/unified/unified_clean320.onnx
+!/models/unified/unified_clean416.onnx
+!/models/unified/unified_clean640.onnx
